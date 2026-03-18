@@ -1,0 +1,23 @@
+/*MI SASS*/
+@use "module";
+
+/*SASS BOOTSTRAP*/
+
+$enable-gradients: true;
+
+@import "../node_modules/bootstrap/scss/functions";
+@import "../node_modules/bootstrap/scss/variables";
+
+/*aca poner cambios de theme o colores*/
+
+$custom-theme-colors: (
+    "frosted-mint": #e5ffdeff,
+    "ash-grey": #bbcbcbff,
+    "lavender-grey": #9590a8ff,
+    "vintage-grape": #634b66ff,
+    "coffee-bean": #18020cff,
+);
+
+$theme-colors: map-merge($custom-theme-colors, $theme-colors);
+
+@import "../node_modules/bootstrap/scss/bootstrap";

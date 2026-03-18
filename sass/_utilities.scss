@@ -1,0 +1,318 @@
+@use "mixins";
+@use "variables";
+
+.reloj{
+
+    width:180px;
+	padding: 10px;
+	position:relative;
+    background-color: variables.$ash-grey;
+	color:#272e38;
+
+    &:after{
+
+        content:'';
+        position:absolute;
+        width:180px;
+        height:10px;
+        border-radius:100%;
+        left:50%;
+        margin-left:-90px;
+        bottom:2px;
+        z-index:-1;
+        box-shadow:0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    &__display{
+
+        text-align:center;
+        padding: 8px 0 0 0;
+        border-radius:6px;
+        position:relative;
+        height: 40px;
+        background-color: variables.$lavender-grey;
+	    box-shadow:0 1px 1px rgba(0,0,0,0.08) inset, 0 1px 1px #fafafa;
+    }
+
+    &__digits{
+
+        & div {
+
+            text-align:left;
+            position:relative;
+            width: 14px;
+            height:25px;
+            display:inline-block;
+            margin:0 2px;
+
+            
+            &.one{
+
+                & .d5, .d7{
+                    opacity:1;
+                }
+
+            }
+
+            
+            &.two{
+
+                & .d1, .d5, .d2, .d6, .d3{
+                    opacity:1;
+                }
+            }
+
+            
+            &.three{
+
+                & .d1, .d5, .d2, .d7, .d3{
+                    opacity:1;
+                }
+            }
+
+            
+            &.four{
+
+                & .d5, .d2, .d4, .d7{
+                    opacity:1;
+                }
+            }
+
+            
+            &.five{
+
+                & .d1, .d2, .d4, .d3, .d7{
+                    opacity:1;
+                }
+            }
+
+            
+            &.six{
+
+                & .d1, .d2, .d4, .d3, .d6, .d7{
+                    opacity:1;
+                }
+            }
+
+            
+            &.seven{
+
+                & .d1, .d5, .d7{
+                    opacity:1;
+                }
+            }
+
+            
+            &.eight{
+
+                & .d1, .d2, .d3, .d4, .d5, .d6, .d7{
+                    opacity:1;
+                }
+            }
+
+            
+            &.nine{
+
+                & .d1, .d2, .d3, .d4, .d5, .d7{
+                    opacity:1;
+                }
+            }
+
+            
+            &.zero{
+
+                & .d1, .d3, .d4, .d5, .d6, .d7{
+                    opacity:1;
+                }
+            }
+
+            &.dots{
+                width: 3px;
+
+                &:before{
+                    @include mixins.ba-dots();
+                }
+
+                &:after{
+                    @include mixins.ba-dots();
+                    top: 17px;
+                }
+            }
+
+            & span{
+                opacity:0;
+	            position:absolute;
+
+                -webkit-transition:0.25s;
+                -moz-transition:0.25s;
+                transition:0.25s;
+
+                background-color:#272e38;
+	            border-color:#272e38;
+
+                &:before {
+                    @include mixins.base-span();
+                }
+
+                &:after {
+                    @include mixins.base-span();
+                }
+            }
+
+            &.dots{
+
+                &:before{
+                    background-color:#272e38;
+                }
+
+                &:after{
+                    background-color:#272e38;
+                }
+
+            }
+            
+        }
+
+        & .d1{
+            height: 3px;
+            width: 8px;
+            top: 0;
+            left: 3px;
+
+            &:before{
+                border-width: 0 3px 3px 0;
+                border-right-color: inherit;
+                left:-3px
+            }
+
+            &:after{
+                border-width: 0 0 3px 3px;
+                border-left-color: inherit;
+                right:-3px
+            }
+        }
+
+        & .d2{
+            height:3px;
+            width:8px;
+            top:12px;
+            left:3px;
+
+            &:before{
+                border-width:2px 2px 1px;
+                border-right-color:inherit;
+                left:-4px;
+            }
+
+            &:after{
+                border-width:2px 2px 1px;
+                border-left-color:inherit;
+                right:-4px;
+            }
+        }
+
+        & .d3{
+            height:3px;
+            width:8px;
+            top:24px;
+            left:3px;
+
+            &:before{
+                border-width:3px 3px 0 0;
+                border-right-color:inherit;
+                left:-3px;
+            }
+
+            &:after{
+                border-width:3px 0 0 3px;
+                border-left-color:inherit;
+                right:-3px;
+            }
+        }
+
+        & .d4{
+            width: 3px;
+            height: 7px;
+            top: 4px;
+            left: 0;
+
+            &:before{
+                border-width: 0 3px 3px 0;
+                border-bottom-color:inherit;
+                top:-3px;
+            }
+
+            &:after{
+                border-width:0 0 3px 3px;
+                border-left-color:inherit;
+                bottom:-3px;
+            }
+        }
+
+        & .d5{
+            width: 3px;
+            height: 7px;
+            top: 4px;
+            right: 0;
+
+            &:before{
+                border-width: 0 0 3px 3px;
+                border-bottom-color:inherit;
+                top:-3px;
+            }
+
+            &:after{
+                border-width:3px 0 0 3px;
+                border-top-color:inherit;
+                bottom:-3px;
+            }
+        }
+
+        & .d6{
+            width: 3px;
+            height: 7px;
+            top: 16px;
+            left: 0;
+
+            &:before{
+                border-width: 0 3px 3px 0;
+                border-bottom-color:inherit;
+                top:-3px;
+            }
+
+            &:after{
+                border-width:0 0 3px 3px;
+                border-left-color:inherit;
+                bottom:-3px;
+            }
+        }
+
+        & .d7{
+            width: 3px;
+            height: 7px;
+            top: 16px;
+            right: 0;
+
+            &:before{
+                border-width: 0 0 3px 3px;
+                border-bottom-color:inherit;
+                top:-3px;
+            }
+
+            &:after{
+                border-width:3px 0  0 3px;
+                border-top-color:inherit;
+                bottom:-3px;
+            }
+        }
+
+    }
+        
+    &__ampm{
+        position:absolute;
+	    bottom:5px;
+	    right:5px;
+	    font-size:8px;
+    }
+
+}

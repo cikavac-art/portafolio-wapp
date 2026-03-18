@@ -1,0 +1,16 @@
+@mixin base-span{
+    content:'';
+	position:absolute;
+	width:0;
+	height:0;
+	border: 3px solid transparent;
+}
+
+@mixin ba-dots{
+	width:3px;
+	height:3px;
+	content:'';
+	position:absolute;
+	left:0;
+	top:7px;
+}
