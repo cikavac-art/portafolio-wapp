@@ -237,6 +237,26 @@
 #app {
   font-family: "Quicksand", sans-serif;
 }
+#app .routerLink {
+  text-decoration: none;
+}
+#app .search-container {
+  position: relative;
+}
+#app .search-container .search-input {
+  height: 50px;
+  border-radius: 30px;
+  padding-left: 35px;
+  border: none;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+#app .search-container .search-icon {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  color: #bbcbcb;
+}
 
 /*SASS BOOTSTRAP*/
 /*aca poner cambios de theme o colores*/
