@@ -15,8 +15,10 @@
                         v-for="result in searchResults" 
                         :key="`${result.name}-${result.country}`"
                         class="result-item"
+                        @click="previewCity(result)"
                     >
                         <span class="result-city">{{ result.name }}</span>
+                        <span class="result-region">{{ result.region }}</span>
                         <span class="result-country">{{ result.country }}</span>
                     </div>
                 </div>
@@ -28,11 +30,29 @@
 <script setup>
 import { ref, watch } from "vue";
 import axios from "axios";
+import { useRouter } from "vue-router";
+
+const router = useRouter();
+const previewCity = (result) => {
+    console.log(result);
+    const city = result.name;
+    const country = result.country;
+    router.push({
+        name: "cityView",
+        params: { country: country, city: city },
+        query: {
+            region: result.region,
+            id: result.id,
+            preview: true,
+        },
+    });
+}
 
 const searchQuery = ref("");
 const queryTimeOut = ref(null);
 const searchResults = ref([]);
 const apiKey = import.meta.env.VITE_API_KEY;
+
 
 const getSearchResults = async () => {
     if (searchQuery.value.trim() === "") {
@@ -42,7 +62,7 @@ const getSearchResults = async () => {
     
     try {
         const response = await axios.get(
-            `http://api.openweathermap.org/geo/1.0/direct?q=${searchQuery.value}&limit=5&appid=${apiKey}`
+            `http://api.weatherapi.com/v1/search.json?key=${apiKey}&q=${searchQuery.value}`
         );
         searchResults.value = response.data;
     } catch (error) {
@@ -88,6 +108,11 @@ watch(searchQuery, () => {
     }
     
     .result-city {
+        font-weight: 500;
+        color: #333;
+    }
+
+    .result-region {
         font-weight: 500;
         color: #333;
     }

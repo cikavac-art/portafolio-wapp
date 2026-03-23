@@ -29,6 +29,22 @@
         }
     }
 
+    .info_wrapper{
+        background-color: rgba(24, 2, 12, 0.3);
+        padding: 0, 32px, 0, 32px;
+
+        .info_box {
+            background-color: variables.$frosted-mint;
+            margin-top: 128px;
+
+            .info_button {
+                color: variables.$ash-grey;
+                background-color: variables.$coffee-bean;
+                padding: 8px, 24px, 8px, 24px;
+            }
+        }
+    }
+
     
 }
 
