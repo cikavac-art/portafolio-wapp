@@ -1,5 +1,5 @@
 <template>
-    <div>
+    <div class="text-center">
         <Suspense>
             <AsyncCityView />
             <template #fallback>

@@ -9,7 +9,7 @@
                             <button type="button" class="btn btn-outline-frosted-mint btn-animated" @click="toggleModal"><i class="bi bi-info-circle-fill"></i></button>
                         </li>
                         <li class="nav-item">
-                            <button type="button" class="btn btn-outline-frosted-mint btn-animated"><i class="bi bi-plus"></i></button>
+                            <button type="button" class="btn btn-outline-frosted-mint btn-animated" @click="addCity" v-if="route.query.preview"><i class="bi bi-plus"></i></button>
                         </li>
                     </ul>
 
@@ -19,7 +19,8 @@
                     <h5>Modo de uso:</h5>
                     <p>Busca tu ciudad ingresandola en el buscador. Esto creará una card con la información actual del tiempo para tu busqueda</p>
                     <p>Presione el ícono "+" si desea guardar la localidad elegida para verla en otro momento.</p>
-                    <p>Para eliminar una card de su lista, utilice el boton de eliminar que se encuentra en la esquina superior derecha de cada card</p>
+                    <p>Para eliminar una card de su lista, utilice el boton de <i class="bi bi-trash3-fill"></i> Borrar que se encuentra al final de cada card</p>
+                    <p>Para volver al menú Home, haga click en TempApp</p>
                     </BaseModal>
                 </div>
                 <div class="container-fluid justify-content-center d-inline-flex text-white">
@@ -39,7 +40,7 @@
 <script setup>
 import { ref } from 'vue';
 import Reloj from './Reloj.vue';  
-import { RouterLink } from 'vue-router'; 
+import { RouterLink, useRouter, useRoute } from 'vue-router'; 
 import BaseModal from './BaseModal.vue';
 
     const fechaActualLarga = ref(new Date().toLocaleDateString('es-ES', {
@@ -54,6 +55,29 @@ import BaseModal from './BaseModal.vue';
         month: 'numeric',
         year: 'numeric'
     }));
+
+const savedCities = ref([]);
+const route = useRoute();
+const router = useRouter();
+const addCity = () => {
+    if (localStorage.getItem('savedCities')) {
+        savedCities.value = JSON.parse(localStorage.getItem('savedCities'))
+    };
+
+    const locationObj = {
+        id: route.query.id,
+        country: route.params.country,
+        city: route.params.city,
+    };
+
+    savedCities.value.push(locationObj);
+    localStorage.setItem('savedCities', JSON.stringify(savedCities.value));
+
+    let query = Object.assign({}, route.query);
+    delete query.preview;
+    query.id = locationObj.id;
+    router.replace({ query });
+ };
 
 const modalActive = ref(null);
 const toggleModal = () => {

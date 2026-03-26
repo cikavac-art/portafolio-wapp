@@ -2,18 +2,21 @@
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-md-6">
-                <div class="search-container">
+                <div class="search-container mb-3">
                     <input 
                         type="text" 
-                        v-model="searchQuery" 
+                        v-model="searchQuery"
+                        @input="getSearchResults" 
                         class="form-control search-input" 
                         placeholder="Busca tu ciudad...">
                     <i class="bi bi-search search-icon"></i>
                 </div>
-                <div v-if="searchResults.length > 0" class="search-results">
+                <div v-if="searchResults" class="search-results">
+                    <span v-if="searchError" class="result-city">Algo salió mal, intente nuevamente.</span>
+                    <span v-if="!searchError && searchResults.length === 0" class="result-city">No se encontraron resultados, intente nuevamente.</span>
                     <div 
                         v-for="result in searchResults" 
-                        :key="`${result.name}-${result.country}`"
+                        :key="result.id"
                         class="result-item"
                         @click="previewCity(result)"
                     >
@@ -22,15 +25,26 @@
                         <span class="result-country">{{ result.country }}</span>
                     </div>
                 </div>
+
+                <div class="city-card d-flex">
+                    <Suspense>
+                        <CityList />
+                        <template #fallback>
+                            <p>Cargando...</p>
+
+                        </template>
+                    </Suspense>
+                </div>
             </div>
         </div>
     </div>
 </template>
 
 <script setup>
-import { ref, watch } from "vue";
+import { ref } from "vue";
 import axios from "axios";
 import { useRouter } from "vue-router";
+import CityList from "@/components/CityList.vue";
 
 const router = useRouter();
 const previewCity = (result) => {
@@ -41,7 +55,6 @@ const previewCity = (result) => {
         name: "cityView",
         params: { country: country, city: city },
         query: {
-            region: result.region,
             id: result.id,
             preview: true,
         },
@@ -50,34 +63,28 @@ const previewCity = (result) => {
 
 const searchQuery = ref("");
 const queryTimeOut = ref(null);
-const searchResults = ref([]);
+const searchResults = ref(null);
+const searchError = ref(null);
 const apiKey = import.meta.env.VITE_API_KEY;
 
 
-const getSearchResults = async () => {
-    if (searchQuery.value.trim() === "") {
-        searchResults.value = [];
-        return;
-    }
-    
-    try {
-        const response = await axios.get(
-            `http://api.weatherapi.com/v1/search.json?key=${apiKey}&q=${searchQuery.value}`
-        );
-        searchResults.value = response.data;
-    } catch (error) {
-        console.error("Error recuperando informacion:", error);
-        searchResults.value = [];
-    }
-};
-
-watch(searchQuery, () => {
+const getSearchResults = () => {
     clearTimeout(queryTimeOut.value);
-    queryTimeOut.value = setTimeout(() => {
-        getSearchResults();
+    queryTimeOut.value = setTimeout(async() => {
+        if (searchQuery.value !== '') {
+            try {
+                const result = await axios.get(
+                    `http://api.weatherapi.com/v1/search.json?key=${apiKey}&q=${searchQuery.value}&lang=es`
+                );
+                searchResults.value = result.data;
+            } catch {
+                searchError.value = true;
+            }
+            return;
+        }
+        searchResults.value = null;
     }, 300);
-});
-
+};
 
 </script>
 
@@ -121,5 +128,10 @@ watch(searchQuery, () => {
         font-size: 0.9rem;
         color: #888;
     }
+}
+
+.city-card {
+    flex-direction: column;
+    gap: 1rem;
 }
 </style>
