@@ -1,5 +1,23 @@
 # portafolio-wapp
 
+Para correr la pagina: 
+
+ingresar a la terminar y escribir:
+
+cd portafolio-wapp
+npm run dev
+
+Ingresar al host que provee 
+
+
+TempApp le permite buscar el tiempo en su localidad</h4>
+
+Modo de uso:
+Busca tu ciudad ingresandola en el buscador. Esto creará una card con la información actual del tiempo para tu busqueda
+Presione el ícono "+" si desea guardar la localidad elegida para verla en otro momento
+Para eliminar una card de su lista, utilice el boton de Borrar que se encuentra al final de cada card
+Para volver al menú Home, haga click en TempApp
+
 This template should help get you started developing with Vue 3 in Vite.
 
 ## Recommended IDE Setup
